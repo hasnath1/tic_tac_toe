@@ -1,26 +1,33 @@
+// This is a terminal TIC TAC TOE Game .
+// Hope you get fun!!! playing it.
+/*************************************************************/
+/*************************************************************/
+/*************************************************************/
+/**********this is made by prompting AI models ***********************************/
+/**********Only with the purpose to understand what our professor 'question'/'project'/'assignment' ****************/
+/**********I will make a tic tac toe game of my own after a few days****************/
+/*************************************************************/
+
 #include <stdio.h>
 
 int main()
 {
-  // Initialize board positions with their respective numbers
-  // Using ASCII values for numbers: '1' is 49, '2' is 50, etc.
-  // 'X' is 88, 'O' is 79
   int p1 = '1', p2 = '2', p3 = '3';
   int p4 = '4', p5 = '5', p6 = '6';
   int p7 = '7', p8 = '8', p9 = '9';
 
-  int turn = 1; // 1 for Player (X), 2 for Bot (O)
+  int turn = 1;
   int choice;
-  int gameStatus = 0; // 0 = ongoing, 1 = win, 2 = draw
+  int gameStatus = 0;
   int moves = 0;
 
   printf("--- Welcome to Tic-Tac-Toe! ---\n");
   printf("You are X, Bot is O.\n\n");
 
-  // Main Game Loop
+  // main loop
   while (gameStatus == 0)
   {
-    // 1. Print the Current Board
+    // Print the Current Board
     printf("\nCurrent Board:\n");
     printf(" %c | %c | %c \n", p1, p2, p3);
     printf("-----------\n");
@@ -29,27 +36,27 @@ int main()
     printf(" %c | %c | %c \n", p7, p8, p9);
     printf("\n");
 
-    // 2. Check for Win or Draw from the previous turn
-    // Check Rows
+    // checking game status
+    // rows
     if (p1 == p2 && p2 == p3)
       gameStatus = 1;
     else if (p4 == p5 && p5 == p6)
       gameStatus = 1;
     else if (p7 == p8 && p8 == p9)
       gameStatus = 1;
-    // Check Columns
+    // columns
     else if (p1 == p4 && p4 == p7)
       gameStatus = 1;
     else if (p2 == p5 && p5 == p8)
       gameStatus = 1;
     else if (p3 == p6 && p6 == p9)
       gameStatus = 1;
-    // Check Diagonals
+    // diagonals
     else if (p1 == p5 && p5 == p9)
       gameStatus = 1;
     else if (p3 == p5 && p5 == p7)
       gameStatus = 1;
-    // Check Draw
+    // Draw
     else if (moves == 9)
       gameStatus = 2;
 
